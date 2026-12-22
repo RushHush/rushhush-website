@@ -38,7 +38,7 @@ watch(
 
       <div class="nav-actions">
         <a
-          href="https://github.com/ufatfat/rushhush-docs"
+          href="https://github.com/RushHush/rushhush-docs"
           target="_blank"
           rel="noopener noreferrer"
           class="gh-btn mono"
@@ -72,7 +72,7 @@ watch(
         {{ item.label }}
       </RouterLink>
       <a
-        href="https://github.com/ufatfat/rushhush-docs"
+        href="https://github.com/RushHush/rushhush-docs"
         target="_blank"
         rel="noopener noreferrer"
         class="mobile-link mono"

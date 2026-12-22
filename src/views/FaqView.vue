@@ -62,7 +62,7 @@ const filtered = computed(() =>
           <h3>还没有找到答案？</h3>
           <p>附上 rushhush-server doctor 输出日志到 GitHub Issues 获取排查帮助。</p>
         </div>
-        <a href="https://github.com/ufatfat/rushhush-docs/issues" target="_blank" rel="noopener noreferrer" class="btn">
+        <a href="https://github.com/RushHush/rushhush-docs/issues" target="_blank" rel="noopener noreferrer" class="btn">
           提交 Issue ↗
         </a>
       </div>

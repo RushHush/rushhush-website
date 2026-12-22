@@ -21,7 +21,7 @@ import { repos } from '@/data/site'
           <h4>{{ r.role }}</h4>
           <p>{{ r.desc }}</p>
         </a>
-        <a href="https://github.com/ufatfat/rushhush-docs/issues" target="_blank" rel="noopener noreferrer" class="card repo-card">
+        <a href="https://github.com/RushHush/rushhush-docs/issues" target="_blank" rel="noopener noreferrer" class="card repo-card">
           <div class="top">
             <strong class="mono c-sfu">参与贡献 [占位]</strong>
             <span class="mono muted">→ 查看</span>

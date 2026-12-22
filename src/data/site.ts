@@ -94,9 +94,10 @@ export const releaseBinaries: ReleaseBinary[] = [
 ]
 
 export const repos = [
-  { name: 'rushhush-docs', role: 'SSOT 规范', desc: '架构、OpenAPI 3.1、WS 信令与部署指南', tag: 'Docs', url: 'https://github.com/ufatfat/rushhush-docs' },
-  { name: 'rushhush-server', role: '控制面宿主', desc: 'Go 1.25 / Supervisor / SQLite / certmagic', tag: 'Go', url: 'https://github.com/ufatfat/rushhush-server' },
-  { name: 'rushhush-web', role: 'UI 核心', desc: 'React + Vite 网页与桌面端共享界面', tag: 'TS', url: 'https://github.com/ufatfat/rushhush-web' },
-  { name: 'rushhush-desktop', role: '桌面双模端', desc: 'Tauri v2 / Rust / easytier-core Sidecar', tag: 'Rust', url: 'https://github.com/ufatfat/rushhush-desktop' },
-  { name: 'rushhush-mobile', role: '移动原生端', desc: 'Flutter / FFI / CallKit 后台保活', tag: 'Dart', url: 'https://github.com/ufatfat/rushhush-mobile' }
+  { name: 'rushhush-docs', role: 'SSOT 规范', desc: '架构、OpenAPI 3.1、WS 信令与部署指南', tag: 'Docs', url: 'https://github.com/RushHush/rushhush-docs' },
+  { name: 'rushhush-server', role: '控制面宿主', desc: 'Go 1.25 / Supervisor / SQLite / certmagic', tag: 'Go', url: 'https://github.com/RushHush/rushhush-server' },
+  { name: 'rushhush-web', role: 'UI 核心', desc: 'React + Vite 网页与桌面端共享界面', tag: 'TS', url: 'https://github.com/RushHush/rushhush-web' },
+  { name: 'rushhush-desktop', role: '桌面双模端', desc: 'iced 0.14 / Rust / easytier-core Sidecar', tag: 'Rust', url: 'https://github.com/RushHush/rushhush-desktop' },
+  { name: 'rushhush-mobile', role: '移动原生端', desc: 'Flutter / FFI / CallKit 后台保活', tag: 'Dart', url: 'https://github.com/RushHush/rushhush-mobile' },
+  { name: 'rushhush-website', role: '官网与文档站', desc: 'Vue 3 + Vite + TypeScript 官方门户站点', tag: 'Vue', url: 'https://github.com/RushHush/rushhush-website' }
 ]

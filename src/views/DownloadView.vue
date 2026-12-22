@@ -31,7 +31,7 @@ const filtered = computed(() =>
           </p>
         </div>
         <div class="rec-right">
-          <a href="https://github.com/ufatfat/rushhush-desktop/releases" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--lg">
+          <a href="https://github.com/RushHush/rushhush-desktop/releases" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--lg">
             下载 RushHush-Setup-x64.exe
           </a>
           <span class="mono muted hash">SHA-256: 8f94c2...a17d4e · 演示示例值</span>
@@ -65,7 +65,7 @@ const filtered = computed(() =>
               <td class="c-p2p">{{ bin.capability }}</td>
               <td class="mono muted">{{ bin.sha256 }}</td>
               <td class="right">
-                <a href="https://github.com/ufatfat/rushhush-docs" target="_blank" rel="noopener noreferrer" class="btn btn--sm">
+                <a href="https://github.com/RushHush/rushhush-docs" target="_blank" rel="noopener noreferrer" class="btn btn--sm">
                   {{ bin.actionLabel }}
                 </a>
               </td>

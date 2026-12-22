@@ -24,9 +24,9 @@ const columns = [
     title: '开源与合规',
     links: [
       { label: '开源与路线图', to: '/opensource' },
-      { label: 'GitHub 仓库', href: 'https://github.com/ufatfat/rushhush-docs' },
+      { label: 'GitHub 仓库', href: 'https://github.com/RushHush/rushhush-docs' },
       { label: 'LGPL-3.0 声明', to: '/opensource#licenses' },
-      { label: '反馈与 Issue', href: 'https://github.com/ufatfat/rushhush-docs/issues' }
+      { label: '反馈与 Issue', href: 'https://github.com/RushHush/rushhush-docs/issues' }
     ]
   }
 ]
