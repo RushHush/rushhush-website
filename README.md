@@ -1,6 +1,10 @@
 # RushHush Website
 
-**RushHush** 官方网站前端工程（Vue 3 + TypeScript + Vite），对应 Pencil 设计稿 [`rushhush-website.pen`](./rushhush-website.pen)。
+**简体中文** · [English](./README.en.md)
+
+**RushHush** 官方网站前端工程（Vue 3 + TypeScript + Vite），对应设计稿 [`rushhush-website.pen`](./rushhush-website.pen)，并已通过 GitHub Pages 自动部署：
+
+🌐 **在线访问**：[https://rushhush.github.io/rushhush-website/](https://rushhush.github.io/rushhush-website/)
 
 ## 页面路由
 
@@ -13,24 +17,57 @@
 | `/docs` | 文档中心首页 | 搜索入口、快速开始卡片、分类文档索引 |
 | `/docs/api` | 协议与 API 规范 | 三栏文档布局、`MeshTicket` 接口示例与错误码表 |
 | `/download` | 下载与版本 | 自动匹配推荐、平台筛选、发行包矩阵、LGPL-3.0 组件替换说明 |
-| `/opensource` | 开源与路线图 | 5 仓库索引、第三方许可证表、Phase 0–4 路线图占位 |
+| `/opensource` | 开源与路线图 | 全生态仓库索引、第三方许可证表、Phase 0–4 路线图 |
 | `/changelog` | 更新日志 | 分端筛选与版本时间线（示例占位） |
 | `/faq` | 常见问题与排障 | 分类筛选与可折叠 FAQ 列表 |
 | `*` | 404 未找到 | 兜底页面 |
 
-## 本地开发
+## 目录结构
 
-```bash
-pnpm install
-pnpm dev
+```text
+rushhush-website.pen        # Pencil 官网可视化设计稿
+src/
+├── main.ts / App.vue       # 应用入口与布局壳
+├── router.ts               # Vue Router 路由配置
+├── styles.css              # 全局设计 Token 与样式
+├── data/site.ts            # 站点内容与路由数据
+├── components/
+│   ├── BrandMark.vue       # 品牌标识
+│   ├── MeshPreview.vue     # 双模拓扑动态示意
+│   ├── PageHero.vue        # 二级页面 Hero 区
+│   ├── SiteFooter.vue      # 页脚
+│   ├── SiteNavbar.vue      # 顶部导航栏
+│   └── StatusPill.vue      # 状态徽标
+└── views/                  # 各页面视图组件（11 个页面）
 ```
 
-## 类型检查与构建
+## 本地开发与构建
 
 ```bash
+# 安装依赖
+pnpm install
+
+# 启动本地开发服务
+pnpm dev
+
+# 类型检查
 pnpm typecheck
+
+# 生产构建
 pnpm build
+
+# 预览生产构建产物
 pnpm preview
 ```
 
-> 说明：演示数据（版本号、安装包体积、SHA-256、延迟数值、部分文案与图表）为界面设计占位数据，请以 `rushhush-docs` 与正式 Release 为准。
+## GitHub Actions、Pages 与 Release
+
+- `.github/workflows/ci.yml`：执行 `pnpm typecheck` 与 `pnpm build`。
+- `.github/workflows/pages.yml`：推送至主分支后自动构建并发布至 [GitHub Pages](https://rushhush.github.io/rushhush-website/)。
+- `.github/workflows/release.yml`：推送 `v*` 标签时打包静态站点归档并发布 GitHub Release。
+
+> 说明：站点中的部分示例数据（安装包体积、SHA-256、延迟数值、更新日志等）为界面展示占位，正式信息请以 [`rushhush-docs`](https://github.com/RushHush/rushhush-docs) 与各仓库 GitHub Releases 为准。
+
+## 生态仓库
+
+[`rushhush-docs`](https://github.com/RushHush/rushhush-docs) · [`rushhush-server`](https://github.com/RushHush/rushhush-server) · [`rushhush-web`](https://github.com/RushHush/rushhush-web) · [`rushhush-desktop`](https://github.com/RushHush/rushhush-desktop) · [`rushhush-mobile`](https://github.com/RushHush/rushhush-mobile) · [`rushhush-website`](https://github.com/RushHush/rushhush-website)
