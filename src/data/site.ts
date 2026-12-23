@@ -116,7 +116,7 @@ export const officialPluginCatalog: OfficialPluginCatalogItem[] = [
     capabilities: ['mesh.easytier', 'game.lan'],
     summary: '隔离式 EasyTier Sidecar 插件，提供单进程 Game LAN TUN 虚拟局域网联机与附加语音 P2P 通道。',
     sourceUrl: 'https://github.com/RushHush/rushhush-plugins/tree/main/sources/rushhush.easytier',
-    status: '源码已收录 · 桌面端内置兜底'
+    status: '已发布 v0.1.0（Linux x86_64）· 桌面端内置兜底'
   },
   {
     id: 'rushhush.screenshare',
@@ -126,7 +126,47 @@ export const officialPluginCatalog: OfficialPluginCatalogItem[] = [
     capabilities: ['media.screen'],
     summary: '进程隔离的屏幕共享 Sidecar 插件，支持 ShmFrame 共享内存零拷贝预览与 VP8/H264 SFU 转发。',
     sourceUrl: 'https://github.com/RushHush/rushhush-plugins/tree/main/sources/rushhush.screenshare',
-    status: '源码已收录 · 待签名发版'
+    status: '已发布 v0.1.0（Linux x86_64）· 待补 Win/macOS'
+  },
+  {
+    id: 'rushhush.squad-toolkit',
+    name: 'Squad Toolkit',
+    kind: 'wasm',
+    platforms: ['server', 'desktop'],
+    capabilities: ['message.read', 'message.send', 'storage.kv', 'ui.slots'],
+    summary: '跨平台 Wasm 开黑工具箱：支持 /roll、/team、/pick、/timer 聊天指令以及桌面端声明式快捷操作面板与历史记录持久化。',
+    sourceUrl: 'https://github.com/RushHush/rushhush-plugins/tree/main/sources/rushhush.squad-toolkit',
+    status: '已发布 v0.1.0 · 已签名'
+  },
+  {
+    id: 'rushhush.soundboard',
+    name: 'Soundboard',
+    kind: 'web-extension',
+    platforms: ['desktop'],
+    capabilities: ['voice.state', 'channel.read', 'message.read', 'message.send', 'storage.kv', 'ui.slots'],
+    summary: '开黑音效台插件：内置 10 个 WebAudio 实时合成音效垫，支持本地短音频导入与频道同步播报（严格 CSP 与 graphite-dark 主题适配）。',
+    sourceUrl: 'https://github.com/RushHush/rushhush-plugins/tree/main/sources/rushhush.soundboard',
+    status: '已发布 v0.1.0 · 已签名'
+  },
+  {
+    id: 'rushhush.lan-helper',
+    name: 'Game LAN Helper',
+    kind: 'web-extension',
+    platforms: ['desktop'],
+    capabilities: ['voice.state', 'channel.read', 'message.send', 'storage.kv', 'ui.slots'],
+    summary: 'Game LAN 联机助手插件：实时展示当前语音频道成员的虚拟局域网状态、CIDR-less 虚拟 IPv4 与语音传输模式，内置游戏端口预设并支持自定义预设、一键复制与频道发送。',
+    sourceUrl: 'https://github.com/RushHush/rushhush-plugins/tree/main/sources/rushhush.lan-helper',
+    status: '已发布 v0.1.0 · 已签名'
+  },
+  {
+    id: 'rushhush.music-bot',
+    name: 'Channel Music Bot',
+    kind: 'sidecar',
+    platforms: ['server'],
+    capabilities: ['media.music_bot'],
+    summary: '服务端频道音乐机器人 Sidecar（纯 Go 零依赖），支持播放队列、斜杠指令、SSRF 安全校验的 HTTP/本地播放以及认证回环 Opus RTP 注入。',
+    sourceUrl: 'https://github.com/RushHush/rushhush-plugins/tree/main/sources/rushhush.music-bot',
+    status: '已发布 v0.1.0 · 已签名（4 平台）'
   }
 ]
 
@@ -135,7 +175,7 @@ export const repos = [
   { name: 'rushhush-server', role: '控制面宿主', desc: 'Go 1.25 / Supervisor / SQLite / certmagic', tag: 'Go', url: 'https://github.com/RushHush/rushhush-server' },
   { name: 'rushhush-web', role: 'UI 核心', desc: 'React + Vite 网页与桌面端共享界面', tag: 'TS', url: 'https://github.com/RushHush/rushhush-web' },
   { name: 'rushhush-desktop', role: '桌面双模端', desc: 'iced 0.14 / Rust / easytier-core Sidecar', tag: 'Rust', url: 'https://github.com/RushHush/rushhush-desktop' },
-  { name: 'rushhush-plugins', role: '官方插件源码', desc: '官方收录插件源码存档与 Release 构建（easytier / screenshare）', tag: 'Rust', url: 'https://github.com/RushHush/rushhush-plugins' },
+  { name: 'rushhush-plugins', role: '官方插件源码', desc: '官方收录插件源码存档与签名 Release 构建（Sidecar / Wasm / Web Extension）', tag: 'Plugins', url: 'https://github.com/RushHush/rushhush-plugins' },
   { name: 'rushhush-mobile', role: '移动原生端', desc: 'Flutter / FFI / CallKit 后台保活', tag: 'Dart', url: 'https://github.com/RushHush/rushhush-mobile' },
   { name: 'rushhush.github.io', role: '官网与插件库', desc: 'Vue 3 + Vite 官方门户与官方插件库索引（/plugins/index.json）', tag: 'Vue', url: 'https://github.com/RushHush/rushhush.github.io' }
 ]
