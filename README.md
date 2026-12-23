@@ -4,7 +4,9 @@
 
 **RushHush** 官方网站前端工程（Vue 3 + TypeScript + Vite），对应设计稿 [`rushhush-website.pen`](./rushhush-website.pen)，并已通过 GitHub Pages 自动部署：
 
-🌐 **在线访问**：[https://rushhush.github.io/rushhush-website/](https://rushhush.github.io/rushhush-website/)
+🌐 **在线访问**：[https://rushhush.github.io/](https://rushhush.github.io/)
+
+🔌 **官方插件库索引**：`https://rushhush.github.io/plugins/index.json`（插件市场页面：[https://rushhush.github.io/plugins](https://rushhush.github.io/plugins)）
 
 ## 页面路由
 
@@ -17,6 +19,7 @@
 | `/docs` | 文档中心首页 | 搜索入口、快速开始卡片、分类文档索引 |
 | `/docs/api` | 协议与 API 规范 | 三栏文档布局、`MeshTicket` 接口示例与错误码表 |
 | `/download` | 下载与版本 | 自动匹配推荐、平台筛选、发行包矩阵、LGPL-3.0 组件替换说明 |
+| `/plugins` | 官方插件市场 | 官方插件库索引 URL 复制、`index.json` 已签名包列表与官方源码目录 |
 | `/opensource` | 开源与路线图 | 全生态仓库索引、第三方许可证表、Phase 0–4 路线图 |
 | `/changelog` | 更新日志 | 分端筛选与版本时间线（示例占位） |
 | `/faq` | 常见问题与排障 | 分类筛选与可折叠 FAQ 列表 |
@@ -62,12 +65,12 @@ pnpm preview
 
 ## GitHub Actions、Pages 与 Release
 
-- `.github/workflows/ci.yml`：执行 `pnpm typecheck` 与 `pnpm build`。
-- `.github/workflows/pages.yml`：推送至主分支后自动构建并发布至 [GitHub Pages](https://rushhush.github.io/rushhush-website/)。
+- `.github/workflows/ci.yml`：执行 `scripts/registry/verify_registry.py`、`pnpm typecheck` 与 `pnpm build`。
+- `.github/workflows/pages.yml`：推送至主分支后校验插件库并自动构建发布至 [https://rushhush.github.io/](https://rushhush.github.io/)（无子目录）。
 - `.github/workflows/release.yml`：推送 `v*` 标签时打包静态站点归档并发布 GitHub Release。
 
 > 说明：站点中的部分示例数据（安装包体积、SHA-256、延迟数值、更新日志等）为界面展示占位，正式信息请以 [`rushhush-docs`](https://github.com/RushHush/rushhush-docs) 与各仓库 GitHub Releases 为准。
 
 ## 生态仓库
 
-[`rushhush-docs`](https://github.com/RushHush/rushhush-docs) · [`rushhush-server`](https://github.com/RushHush/rushhush-server) · [`rushhush-web`](https://github.com/RushHush/rushhush-web) · [`rushhush-desktop`](https://github.com/RushHush/rushhush-desktop) · [`rushhush-mobile`](https://github.com/RushHush/rushhush-mobile) · [`rushhush-website`](https://github.com/RushHush/rushhush-website)
+[`rushhush-docs`](https://github.com/RushHush/rushhush-docs) · [`rushhush-server`](https://github.com/RushHush/rushhush-server) · [`rushhush-web`](https://github.com/RushHush/rushhush-web) · [`rushhush-desktop`](https://github.com/RushHush/rushhush-desktop) · [`rushhush-plugins`](https://github.com/RushHush/rushhush-plugins) · [`rushhush-mobile`](https://github.com/RushHush/rushhush-mobile) · [`rushhush.github.io`](https://github.com/RushHush/rushhush.github.io)

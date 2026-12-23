@@ -7,6 +7,7 @@ const columns = [
     links: [
       { label: '双模传输引擎', to: '/transport' },
       { label: '核心能力', to: '/features' },
+      { label: '插件市场', to: '/plugins' },
       { label: '客户端下载', to: '/download' },
       { label: '更新日志', to: '/changelog' }
     ]
@@ -25,6 +26,7 @@ const columns = [
     links: [
       { label: '开源与路线图', to: '/opensource' },
       { label: 'GitHub 仓库', href: 'https://github.com/RushHush/rushhush-docs' },
+      { label: '插件源码仓库', href: 'https://github.com/RushHush/rushhush-plugins' },
       { label: 'LGPL-3.0 声明', to: '/opensource#licenses' },
       { label: '反馈与 Issue', href: 'https://github.com/RushHush/rushhush-docs/issues' }
     ]

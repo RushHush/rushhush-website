@@ -4,7 +4,9 @@
 
 The official website frontend for **RushHush** (Vue 3 + TypeScript + Vite), paired with [`rushhush-website.pen`](./rushhush-website.pen) and deployed automatically to GitHub Pages:
 
-🌐 **Live Site**: [https://rushhush.github.io/rushhush-website/](https://rushhush.github.io/rushhush-website/)
+🌐 **Live Site**: [https://rushhush.github.io/](https://rushhush.github.io/)
+
+🔌 **Official Plugin Registry**: `https://rushhush.github.io/plugins/index.json` (Marketplace: [https://rushhush.github.io/plugins](https://rushhush.github.io/plugins))
 
 ## Routes
 
@@ -17,6 +19,7 @@ The official website frontend for **RushHush** (Vue 3 + TypeScript + Vite), pair
 | `/docs` | Docs Hub | Search entrypoint, quickstart cards & categorized documentation index |
 | `/docs/api` | API & Specs | Three-column docs layout, `MeshTicket` examples & error code table |
 | `/download` | Downloads | Platform detection, filterable release matrix & LGPL-3.0 component replacement guide |
+| `/plugins` | Plugin Marketplace | Official plugin registry URL, live `index.json` packages & source catalog |
 | `/opensource` | Open Source | Ecosystem repo index, third-party license table & Phase 0–4 roadmap |
 | `/changelog` | Changelog | Filterable release timeline across clients (placeholder data) |
 | `/faq` | FAQ | Categorized collapsible troubleshooting list |
@@ -62,12 +65,12 @@ pnpm preview
 
 ## GitHub Actions, Pages & Releases
 
-- `.github/workflows/ci.yml` — Runs `pnpm typecheck` and `pnpm build`.
-- `.github/workflows/pages.yml` — Builds and deploys automatically to [GitHub Pages](https://rushhush.github.io/rushhush-website/) on pushes to main.
+- `.github/workflows/ci.yml` — Runs `scripts/registry/verify_registry.py`, `pnpm typecheck`, and `pnpm build`.
+- `.github/workflows/pages.yml` — Validates the registry and deploys to [https://rushhush.github.io/](https://rushhush.github.io/) (root path) on pushes to main.
 - `.github/workflows/release.yml` — Packages the static site archive and publishes GitHub Releases on `v*` tags.
 
 > Note: Certain illustrative metrics (binary sizes, SHA-256 digests, latency values, and sample changelog entries) are placeholders; see [`rushhush-docs`](https://github.com/RushHush/rushhush-docs) and each repository's GitHub Releases for authoritative data.
 
 ## Ecosystem
 
-[`rushhush-docs`](https://github.com/RushHush/rushhush-docs) · [`rushhush-server`](https://github.com/RushHush/rushhush-server) · [`rushhush-web`](https://github.com/RushHush/rushhush-web) · [`rushhush-desktop`](https://github.com/RushHush/rushhush-desktop) · [`rushhush-mobile`](https://github.com/RushHush/rushhush-mobile) · [`rushhush-website`](https://github.com/RushHush/rushhush-website)
+[`rushhush-docs`](https://github.com/RushHush/rushhush-docs) · [`rushhush-server`](https://github.com/RushHush/rushhush-server) · [`rushhush-web`](https://github.com/RushHush/rushhush-web) · [`rushhush-desktop`](https://github.com/RushHush/rushhush-desktop) · [`rushhush-plugins`](https://github.com/RushHush/rushhush-plugins) · [`rushhush-mobile`](https://github.com/RushHush/rushhush-mobile) · [`rushhush.github.io`](https://github.com/RushHush/rushhush.github.io)

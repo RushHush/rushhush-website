@@ -1,0 +1,3 @@
+public/plugins/packages/** -text
+*.rhplugin binary
+public/plugins/**/*.json text eol=lf
