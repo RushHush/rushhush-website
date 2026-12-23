@@ -3,6 +3,13 @@
   "plugins": [],
   "registryName": "RushHush Official Plugins",
   "schemaVersion": 1,
-  "signingKeys": [],
-  "updatedAt": "2026-12-23T18:11:33Z"
+  "signingKeys": [
+    {
+      "keyId": "sha256:2d94352beed5b15df7062a7bacb5d28aac54dce6603e767e8f13ea96b0ee051a",
+      "name": "RushHush Official Release Key 2026",
+      "publicKey": "2ZYoEaguB29NLNJLYmNaR6gqte4SKSNtzBCDoMzwEXE=",
+      "status": "active"
+    }
+  ],
+  "updatedAt": "2026-12-23T19:57:25Z"
 }

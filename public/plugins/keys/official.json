@@ -1,4 +1,11 @@
 {
   "schemaVersion": 1,
-  "keys": []
+  "keys": [
+    {
+      "keyId": "sha256:2d94352beed5b15df7062a7bacb5d28aac54dce6603e767e8f13ea96b0ee051a",
+      "name": "RushHush Official Release Key 2026",
+      "publicKey": "2ZYoEaguB29NLNJLYmNaR6gqte4SKSNtzBCDoMzwEXE=",
+      "status": "active"
+    }
+  ]
 }
