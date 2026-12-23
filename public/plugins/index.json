@@ -1,6 +1,121 @@
 {
   "homepage": "https://rushhush.github.io/plugins",
-  "plugins": [],
+  "plugins": [
+    {
+      "apiVersion": 2,
+      "author": "RushHush",
+      "description": "Game LAN 联机助手插件：实时展示当前语音频道成员的虚拟局域网状态、CIDR-less 虚拟 IPv4 与语音传输模式，内置常见游戏端口预设并支持自定义预设持久化、一键复制联机地址与发送到当前频道。",
+      "downloadUrl": "https://github.com/RushHush/rushhush-plugins/releases/download/v0.1.0/rushhush.lan-helper-0.1.0.rhplugin",
+      "homepage": "https://github.com/RushHush/rushhush-plugins",
+      "id": "rushhush.lan-helper",
+      "keyId": "sha256:2d94352beed5b15df7062a7bacb5d28aac54dce6603e767e8f13ea96b0ee051a",
+      "kind": "web-extension",
+      "license": "MIT",
+      "name": "Game LAN Helper",
+      "permissions": [
+        "channel.read",
+        "message.send",
+        "storage.kv",
+        "ui.slots",
+        "voice.state"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "publishedAt": "2026-12-23T21:09:42Z",
+      "sha256": "7d5b4c300557e7bd9b620e3e280ea90248c98c3d4b1ecef139317ca5725b2708",
+      "size": 64317,
+      "summary": "Game LAN 联机助手插件：实时展示当前语音频道成员的虚拟局域网状态、CIDR-less 虚拟 IPv4 与语音传输模式，内置常见游戏端口预设并支持自定义预设持久化、一键复制联机地址与发送到当前频道。",
+      "version": "0.1.0"
+    },
+    {
+      "apiVersion": 2,
+      "author": "RushHush",
+      "description": "Server-side channel music bot sidecar plugin supporting queue management, slash commands, SSRF-safe HTTP/local playback, and authenticated loopback Opus RTP injection.",
+      "downloadUrl": "https://github.com/RushHush/rushhush-plugins/releases/download/v0.1.0/rushhush.music-bot-0.1.0.rhplugin",
+      "homepage": "https://github.com/RushHush/rushhush-plugins",
+      "id": "rushhush.music-bot",
+      "keyId": "sha256:2d94352beed5b15df7062a7bacb5d28aac54dce6603e767e8f13ea96b0ee051a",
+      "kind": "sidecar",
+      "license": "MIT",
+      "name": "Channel Music Bot",
+      "permissions": [
+        "ipc.control",
+        "message.read",
+        "message.send",
+        "net.http",
+        "net.local_loopback"
+      ],
+      "platforms": [
+        "server"
+      ],
+      "publishedAt": "2026-12-23T21:09:42Z",
+      "sha256": "ed7a8c4a5118425aed9000ffbf16e5c144bce4cb2697d156e755210513698dea",
+      "size": 23869107,
+      "summary": "Server-side channel music bot sidecar plugin supporting queue management, slash commands, SSRF-safe HTTP/local playback, and authenticated loopback Opus RTP injection.",
+      "targets": [
+        "linux-aarch64",
+        "linux-x86_64",
+        "macos-aarch64",
+        "windows-x86_64"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "apiVersion": 2,
+      "author": "RushHush",
+      "description": "开黑音效台插件：内置 10 个 WebAudio 实时合成音效垫，支持本地短音频导入与频道同步播报（严格 CSP 与 graphite-dark 主题适配）。",
+      "downloadUrl": "https://github.com/RushHush/rushhush-plugins/releases/download/v0.1.0/rushhush.soundboard-0.1.0.rhplugin",
+      "homepage": "https://github.com/RushHush/rushhush-plugins",
+      "id": "rushhush.soundboard",
+      "keyId": "sha256:2d94352beed5b15df7062a7bacb5d28aac54dce6603e767e8f13ea96b0ee051a",
+      "kind": "web-extension",
+      "license": "MIT",
+      "name": "Soundboard",
+      "permissions": [
+        "channel.read",
+        "message.read",
+        "message.send",
+        "storage.kv",
+        "ui.slots",
+        "voice.state"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "publishedAt": "2026-12-23T21:09:42Z",
+      "sha256": "45369207698fc98a167d8eae2be361e2ee50aab3ee31374f5f87d9da571c7b7c",
+      "size": 77269,
+      "summary": "开黑音效台插件：内置 10 个 WebAudio 实时合成音效垫，支持本地短音频导入与频道同步播报（严格 CSP 与 graphite-dark 主题适配）。",
+      "version": "0.1.0"
+    },
+    {
+      "apiVersion": 2,
+      "author": "RushHush",
+      "description": "Cross-platform Wasm toolkit for squad chat commands (/roll, /team, /pick, /timer) and a declarative desktop quick-action panel with persistent history.",
+      "downloadUrl": "https://github.com/RushHush/rushhush-plugins/releases/download/v0.1.0/rushhush.squad-toolkit-0.1.0.rhplugin",
+      "id": "rushhush.squad-toolkit",
+      "keyId": "sha256:2d94352beed5b15df7062a7bacb5d28aac54dce6603e767e8f13ea96b0ee051a",
+      "kind": "wasm",
+      "license": "MIT",
+      "name": "Squad Toolkit",
+      "permissions": [
+        "message.read",
+        "message.send",
+        "storage.kv",
+        "ui.slots"
+      ],
+      "platforms": [
+        "server",
+        "desktop"
+      ],
+      "publishedAt": "2026-12-23T21:09:42Z",
+      "sha256": "d861d026468eaeb064a223c7c2843385c023dfc2216aaa2d5a678a6a8b8ee35a",
+      "size": 65658,
+      "summary": "Cross-platform Wasm toolkit for squad chat commands (/roll, /team, /pick, /timer) and a declarative desktop quick-action panel with persistent history.",
+      "version": "0.1.0"
+    }
+  ],
   "registryName": "RushHush Official Plugins",
   "schemaVersion": 1,
   "signingKeys": [
@@ -11,5 +126,5 @@
       "status": "active"
     }
   ],
-  "updatedAt": "2026-12-23T19:57:25Z"
+  "updatedAt": "2026-12-23T21:10:50Z"
 }
