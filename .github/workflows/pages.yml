@@ -29,6 +29,9 @@ jobs:
       - name: Verify official plugin registry
         run: python scripts/registry/verify_registry.py
 
+      - name: Run registry unit tests
+        run: python -m unittest discover -s scripts/registry -p "test_*.py"
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:

@@ -20,10 +20,12 @@ REGISTRY_ROOT = REPO_ROOT / "public" / "plugins"
 SCHEMA_DIR = REGISTRY_ROOT / "schemas"
 KEYS_DIR = REGISTRY_ROOT / "keys"
 PACKAGES_DIR = REGISTRY_ROOT / "packages"
+RELEASES_PATH = REGISTRY_ROOT / "releases.json"
 INDEX_PATH = REGISTRY_ROOT / "index.json"
 
 REGISTRY_NAME = "RushHush Official Plugins"
 REGISTRY_HOMEPAGE = "https://rushhush.github.io/plugins"
+OFFICIAL_RELEASE_URL_PREFIX = "https://github.com/RushHush/rushhush-plugins/releases/download/"
 
 SCHEMA_FILES = {
     "manifest-v2": "plugin-manifest-v2.schema.json",

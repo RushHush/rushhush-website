@@ -53,9 +53,18 @@ const filteredPublished = computed(() => {
   return filter.value === 'all' ? list : list.filter((p) => p.kind === filter.value)
 })
 
-function resolveDownloadUrl(raw: string): string {
-  if (/^https?:\/\//i.test(raw)) return raw
-  return `${baseUrl}plugins/${raw.replace(/^\//, '')}`
+const OFFICIAL_RELEASE_PREFIX = 'https://github.com/RushHush/rushhush-plugins/releases/download/'
+
+function isExternalRelease(raw: string): boolean {
+  return raw.startsWith(OFFICIAL_RELEASE_PREFIX)
+}
+
+function resolveDownloadUrl(raw: string): string | undefined {
+  if (isExternalRelease(raw)) return raw
+  if (/^packages\/(?!.*\.\.)[A-Za-z0-9._/-]+\.rhplugin$/.test(raw)) {
+    return `${baseUrl}plugins/${raw}`
+  }
+  return undefined
 }
 
 function formatBytes(bytes: number): string {
@@ -149,9 +158,9 @@ onMounted(async () => {
         <div v-else-if="filteredPublished.length === 0" class="card empty-card">
           <strong>当前尚未发布已签名的 .rhplugin 发行包</strong>
           <p>
-            离线官方 Ed25519 签名密钥生成并发布后，本表格会自动同步展示所有已签名的官方插件包、平台目标与 SHA-256 校验值。目前你可以先在下方查看已收录的官方插件源码，或前往
+            官方 Ed25519 签名密钥已就绪；首个签名 .rhplugin 发布至
             <a href="https://github.com/RushHush/rushhush-plugins/releases" target="_blank" rel="noopener noreferrer" class="inline-link">rushhush-plugins Releases</a>
-            查看构建产物。
+            并登记到 releases.json 后，本表格会自动同步展示所有已签名的官方插件包、平台目标、体积与 SHA-256 校验值。目前你可以先在下方查看已收录的官方插件源码。
           </p>
         </div>
         <div v-else class="table-wrap">
@@ -161,25 +170,54 @@ onMounted(async () => {
                 <th>插件</th>
                 <th>版本</th>
                 <th>类型 / 平台</th>
+                <th>目标架构</th>
                 <th>体积</th>
-                <th>SHA-256 (前 12 位)</th>
+                <th>SHA-256</th>
                 <th class="right">下载</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="pkg in filteredPublished" :key="`${pkg.id}@${pkg.version}`">
+              <tr
+                v-for="pkg in filteredPublished"
+                :key="`${pkg.id}@${pkg.version}`"
+                :class="{ 'row-yanked': pkg.yanked }"
+              >
                 <td>
-                  <div class="strong">{{ pkg.name }}</div>
+                  <div class="pkg-name-row">
+                    <span class="strong">{{ pkg.name }}</span>
+                    <span v-if="pkg.yanked" class="badge-yanked mono">已撤回</span>
+                    <span v-if="isExternalRelease(pkg.downloadUrl)" class="badge-source mono">Release</span>
+                  </div>
                   <div class="mono muted">{{ pkg.id }}</div>
+                  <div v-if="pkg.summary" class="pkg-summary">{{ pkg.summary }}</div>
                 </td>
-                <td class="mono c-sfu">v{{ pkg.version }}</td>
+                <td class="mono c-sfu">
+                  <div>v{{ pkg.version }}</div>
+                  <div v-if="pkg.publishedAt" class="muted">{{ pkg.publishedAt.slice(0, 10) }}</div>
+                </td>
                 <td class="mono">{{ pkg.kind }} · {{ pkg.platforms.join(', ') }}</td>
+                <td class="mono">
+                  <div v-if="pkg.targets && pkg.targets.length" class="target-list">
+                    <span v-for="t in pkg.targets" :key="t" class="target-chip">{{ t }}</span>
+                  </div>
+                  <span v-else class="muted">通用</span>
+                </td>
                 <td class="mono">{{ formatBytes(pkg.size) }}</td>
-                <td class="mono muted">{{ pkg.sha256.slice(0, 12) }}</td>
+                <td class="mono muted" :title="pkg.sha256">
+                  <div>{{ pkg.sha256.slice(0, 12) }}…</div>
+                  <div class="key-hint" :title="pkg.keyId">{{ pkg.keyId.slice(0, 19) }}…</div>
+                </td>
                 <td class="right">
-                  <a :href="resolveDownloadUrl(pkg.downloadUrl)" target="_blank" rel="noopener noreferrer" class="btn btn--sm">
-                    下载 .rhplugin
+                  <a
+                    v-if="resolveDownloadUrl(pkg.downloadUrl)"
+                    :href="resolveDownloadUrl(pkg.downloadUrl)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--sm"
+                  >
+                    {{ isExternalRelease(pkg.downloadUrl) ? 'Release 下载 ↗' : '下载 .rhplugin' }}
                   </a>
+                  <span v-else class="muted">无效地址</span>
                 </td>
               </tr>
             </tbody>
@@ -258,10 +296,18 @@ onMounted(async () => {
 .empty-card strong { color: var(--text-primary); }
 .inline-link { color: var(--accent-sfu); text-decoration: underline; }
 .table-wrap { overflow-x: auto; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 12px; }
-.bin-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 780px; }
+.bin-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 900px; }
 .bin-table th { text-align: left; padding: 12px 18px; background: var(--bg-surface); color: var(--text-muted); font-family: var(--font-mono); font-size: 11px; border-bottom: 1px solid var(--border-subtle); }
 .bin-table td { padding: 13px 18px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
 .bin-table tr:last-child td { border-bottom: 0; }
+.bin-table tr.row-yanked td { opacity: 0.65; }
+.pkg-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pkg-summary { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; max-width: 280px; }
+.badge-source { font-size: 10px; padding: 1px 6px; border-radius: 5px; background: var(--accent-sfu-soft); color: var(--accent-sfu); border: 1px solid rgba(74, 159, 216, 0.3); }
+.badge-yanked { font-size: 10px; padding: 1px 6px; border-radius: 5px; background: var(--status-relay-soft); color: var(--status-relay); border: 1px solid rgba(245, 158, 11, 0.35); }
+.target-list { display: flex; flex-wrap: wrap; gap: 4px; max-width: 220px; }
+.target-chip { font-size: 10.5px; padding: 2px 6px; border-radius: 4px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); }
+.key-hint { font-size: 10.5px; color: var(--text-muted); opacity: 0.85; }
 .strong { font-weight: 600; color: var(--text-primary); }
 .c-sfu { color: var(--accent-sfu); font-size: 11.5px; }
 .right { text-align: right; }
