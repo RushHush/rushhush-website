@@ -67,7 +67,7 @@ watch(
         :key="item.to"
         :to="item.to"
         class="mobile-link"
-        :class="{ active: route.path === item.to }"
+        :class="{ active: route.path === item.to || (item.to === '/docs' && route.path.startsWith('/docs')) }"
       >
         {{ item.label }}
       </RouterLink>

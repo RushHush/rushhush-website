@@ -115,6 +115,9 @@ onMounted(async () => {
             {{ copied ? '已复制索引地址' : '复制索引 URL' }}
           </button>
           <div class="reg-links">
+            <RouterLink to="/docs/plugins" class="btn btn--sm">
+              插件开发文档 →
+            </RouterLink>
             <a :href="indexUrl" target="_blank" rel="noopener noreferrer" class="btn btn--sm mono">
               index.json
             </a>
@@ -221,9 +224,14 @@ onMounted(async () => {
             官网仓库（RushHush/rushhush.github.io）负责托管官方索引 index.json、公钥/吊销列表与 JSON Schema；所有官方插件源码与 Release 构建位于 RushHush/rushhush-plugins。未通过 Ed25519 验签或命中吊销列表的插件包默认拒绝安装。
           </p>
         </div>
-        <a :href="registrySchemaUrl" target="_blank" rel="noopener noreferrer" class="mono notice-link">
-          查看 Schema →
-        </a>
+        <div class="notice-actions">
+          <RouterLink to="/docs/plugins" class="mono notice-link">
+            阅读插件开发文档 →
+          </RouterLink>
+          <a :href="registrySchemaUrl" target="_blank" rel="noopener noreferrer" class="mono notice-link">
+            查看 Schema →
+          </a>
+        </div>
       </div>
     </section>
   </div>
@@ -268,6 +276,7 @@ onMounted(async () => {
 .notice { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 18px 22px; border-radius: 10px; background: var(--status-relay-soft); border: 1px solid rgba(245, 158, 11, 0.3); }
 .notice strong { color: var(--status-relay); font-size: 13px; }
 .notice p { font-size: 12px; color: var(--text-secondary); margin-top: 4px; max-width: 820px; line-height: 1.6; }
+.notice-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .notice-link { color: var(--status-relay); font-size: 12px; }
 @media (max-width: 820px) {
   .catalog-grid { grid-template-columns: 1fr; }

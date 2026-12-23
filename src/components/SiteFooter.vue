@@ -16,6 +16,7 @@ const columns = [
     title: '文档与规范',
     links: [
       { label: '文档中心', to: '/docs' },
+      { label: '插件开发文档', to: '/docs/plugins' },
       { label: '快速部署指南', to: '/deploy' },
       { label: 'API / WS 协议', to: '/docs/api' },
       { label: '常见问题 FAQ', to: '/faq' }

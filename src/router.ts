@@ -5,6 +5,7 @@ import FeaturesView from '@/views/FeaturesView.vue'
 import DeployView from '@/views/DeployView.vue'
 import DocsHubView from '@/views/DocsHubView.vue'
 import ApiSpecsView from '@/views/ApiSpecsView.vue'
+import PluginDocsView from '@/views/PluginDocsView.vue'
 import DownloadView from '@/views/DownloadView.vue'
 import PluginsView from '@/views/PluginsView.vue'
 import OpenSourceView from '@/views/OpenSourceView.vue'
@@ -27,6 +28,7 @@ const router = createRouter({
     { path: '/deploy', name: 'deploy', component: DeployView, meta: { title: '快速部署指南 — RushHush' } },
     { path: '/docs', name: 'docs', component: DocsHubView, meta: { title: '文档中心 — RushHush' } },
     { path: '/docs/api', name: 'docs-api', component: ApiSpecsView, meta: { title: '协议与 API 规范 — RushHush' } },
+    { path: '/docs/plugins', name: 'docs-plugins', component: PluginDocsView, meta: { title: '插件开发文档 — RushHush' } },
     { path: '/download', name: 'download', component: DownloadView, meta: { title: '下载与版本 — RushHush' } },
     { path: '/plugins', name: 'plugins', component: PluginsView, meta: { title: '官方插件市场 — RushHush' } },
     { path: '/opensource', name: 'opensource', component: OpenSourceView, meta: { title: '开源与路线图 — RushHush' } },

@@ -18,6 +18,7 @@ The official website frontend for **RushHush** (Vue 3 + TypeScript + Vite), pair
 | `/deploy` | Deploy Guide | Docker-free quickstart, minimal `config.yaml`, `doctor` diagnostics, OS service & port matrix |
 | `/docs` | Docs Hub | Search entrypoint, quickstart cards & categorized documentation index |
 | `/docs/api` | API & Specs | Three-column docs layout, `MeshTicket` examples & error code table |
+| `/docs/plugins` | Plugin Dev Docs | V1 / V2 plugin architecture, `manifest.json`, Wasm ABI, `RushHushPluginBridge` JS SDK, Sidecar IPC, `roomPlugins`, `.rhplugin` packaging/signing & error codes |
 | `/download` | Downloads | Platform detection, filterable release matrix & LGPL-3.0 component replacement guide |
 | `/plugins` | Plugin Marketplace | Official plugin registry URL, live `index.json` packages & source catalog |
 | `/opensource` | Open Source | Ecosystem repo index, third-party license table & Phase 0–4 roadmap |
@@ -41,7 +42,7 @@ src/
 │   ├── SiteFooter.vue      # Site footer
 │   ├── SiteNavbar.vue      # Top navigation bar
 │   └── StatusPill.vue      # Status badge component
-└── views/                  # 11 route view components
+└── views/                  # 12 route view components
 ```
 
 ## Development & Build

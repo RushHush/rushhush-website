@@ -18,6 +18,7 @@
 | `/deploy` | 快速部署指南 | 无 Docker 解压即用步骤、最小 `config.yaml`、`doctor` 自检、系统服务、端口表 |
 | `/docs` | 文档中心首页 | 搜索入口、快速开始卡片、分类文档索引 |
 | `/docs/api` | 协议与 API 规范 | 三栏文档布局、`MeshTicket` 接口示例与错误码表 |
+| `/docs/plugins` | 插件开发文档 | V1 / V2 插件架构、`manifest.json`、Wasm ABI、`RushHushPluginBridge` JS SDK、Sidecar IPC、`roomPlugins`、`.rhplugin` 打包签名与错误码速查 |
 | `/download` | 下载与版本 | 自动匹配推荐、平台筛选、发行包矩阵、LGPL-3.0 组件替换说明 |
 | `/plugins` | 官方插件市场 | 官方插件库索引 URL 复制、`index.json` 已签名包列表与官方源码目录 |
 | `/opensource` | 开源与路线图 | 全生态仓库索引、第三方许可证表、Phase 0–4 路线图 |
@@ -41,7 +42,7 @@ src/
 │   ├── SiteFooter.vue      # 页脚
 │   ├── SiteNavbar.vue      # 顶部导航栏
 │   └── StatusPill.vue      # 状态徽标
-└── views/                  # 各页面视图组件（11 个页面）
+└── views/                  # 各页面视图组件（12 个页面）
 ```
 
 ## 本地开发与构建
