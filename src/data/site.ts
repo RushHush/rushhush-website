@@ -116,7 +116,7 @@ export const officialPluginCatalog: OfficialPluginCatalogItem[] = [
     capabilities: ['mesh.easytier', 'game.lan'],
     summary: '隔离式 EasyTier Sidecar 插件，提供单进程 Game LAN TUN 虚拟局域网联机与附加语音 P2P 通道。',
     sourceUrl: 'https://github.com/RushHush/rushhush-plugins/tree/main/sources/rushhush.easytier',
-    status: '已发布 v0.1.0（Linux x86_64）· 桌面端内置兜底'
+    status: '已发布 v0.1.0（Linux/Windows x86_64，随 v0.1.1 构建）· 待补 macOS · 桌面端内置兜底'
   },
   {
     id: 'rushhush.screenshare',
@@ -126,7 +126,7 @@ export const officialPluginCatalog: OfficialPluginCatalogItem[] = [
     capabilities: ['media.screen'],
     summary: '进程隔离的屏幕共享 Sidecar 插件，支持 ShmFrame 共享内存零拷贝预览与 VP8/H264 SFU 转发。',
     sourceUrl: 'https://github.com/RushHush/rushhush-plugins/tree/main/sources/rushhush.screenshare',
-    status: '已发布 v0.1.0（Linux x86_64）· 待补 Win/macOS'
+    status: '已发布 v0.1.0（Linux/Windows x86_64，随 v0.1.1 构建）· 待补 macOS'
   },
   {
     id: 'rushhush.squad-toolkit',
@@ -144,9 +144,9 @@ export const officialPluginCatalog: OfficialPluginCatalogItem[] = [
     kind: 'web-extension',
     platforms: ['desktop'],
     capabilities: ['voice.state', 'channel.read', 'message.read', 'message.send', 'storage.kv', 'ui.slots'],
-    summary: '开黑音效台插件：内置 10 个 WebAudio 实时合成音效垫，支持本地短音频导入与频道同步播报（严格 CSP 与 graphite-dark 主题适配）。',
+    summary: '开黑音效台插件：内置 10 个 WebAudio 实时合成音效垫，支持本地短音频导入、频道同步播报及可选 voice.playClip 语音频道混音（严格 CSP 与 graphite-dark 主题适配）。',
     sourceUrl: 'https://github.com/RushHush/rushhush-plugins/tree/main/sources/rushhush.soundboard',
-    status: '已发布 v0.1.0 · 已签名'
+    status: '已发布 v0.1.1 · 已签名（支持 voice.playClip）'
   },
   {
     id: 'rushhush.lan-helper',
