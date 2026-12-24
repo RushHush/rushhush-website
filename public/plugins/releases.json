@@ -142,6 +142,34 @@
       "size": 93591,
       "summary": "开黑音效台插件：内置 10 个 WebAudio 实时合成音效垫，支持本地短音频导入、频道同步播报及可选 voice.playClip 语音频道混音（严格 CSP 与 graphite-dark 主题适配）。",
       "version": "0.1.1"
+    },
+    {
+      "apiVersion": 2,
+      "author": "RushHush",
+      "description": "频道音乐机器人桌面控制台：可视化点歌（HTTP/HTTPS 音频直链）、播放/暂停/切歌/停止、循环模式切换（off/one/all）、实时队列解析、收藏歌单与最近点歌持久化及机器人日志（配合服务端 rushhush.music-bot 使用）。",
+      "downloadUrl": "https://github.com/RushHush/rushhush-plugins/releases/download/v0.1.2/rushhush.music-bot-panel-0.1.0.rhplugin",
+      "homepage": "https://github.com/RushHush/rushhush-plugins",
+      "id": "rushhush.music-bot-panel",
+      "keyId": "sha256:2d94352beed5b15df7062a7bacb5d28aac54dce6603e767e8f13ea96b0ee051a",
+      "kind": "web-extension",
+      "license": "MIT",
+      "name": "Music Bot Panel",
+      "permissions": [
+        "channel.read",
+        "message.read",
+        "message.send",
+        "storage.kv",
+        "ui.slots",
+        "voice.state"
+      ],
+      "platforms": [
+        "desktop"
+      ],
+      "publishedAt": "2026-12-24T10:53:16Z",
+      "sha256": "0d046ea27220678e2af853c5cc456e6edf8340abaa72f8c23f169703c0405d4a",
+      "size": 64856,
+      "summary": "频道音乐机器人桌面控制台：可视化点歌（HTTP/HTTPS 音频直链）、播放/暂停/切歌/停止、循环模式切换（off/one/all）、实时队列解析、收藏歌单与最近点歌持久化及机器人日志（配合服务端 rushhush.music-bot 使用）。",
+      "version": "0.1.0"
     }
   ]
 }
